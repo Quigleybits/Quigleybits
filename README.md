@@ -1,8 +1,8 @@
 # Aidan Quigley
 
-**Agentic infrastructure engineer & toolsmith · London**
+**Systems & Agentic Infrastructure Engineer · London**
 
-I build the systems, standards and tooling that make AI agents dependable in real engineering work: a coordination protocol for agents from different providers, a CLI conformance profile for MCP, and small extensions for terminal coding agents.
+I build small, sandboxed Linux tools in Rust, cross-provider infrastructure for coding agents, and interactive research software.
 
 > Generation is cheap now; judgment isn't. Everything below links to something you can open and check.
 
@@ -10,53 +10,63 @@ I build the systems, standards and tooling that make AI agents dependable in rea
 
 ## Currently
 <!-- NOW:START -->
-Shipping small tools for terminal coding agents, in public, with their limits stated.
+As of December 2026:
 
-- **[Agent Co-op](https://github.com/Quigleybits/agent-coop)** has been in public beta since 7 September, as [`agent-coop-cli` 0.1.0](https://pypi.org/project/agent-coop-cli/) on PyPI.
-- **[pi-usage-meters](https://github.com/Quigleybits/pi-usage-meters) 0.6.3** and **[pi-ram-meters](https://github.com/Quigleybits/pi-ram-meters-extension) 0.2.0** shipped on 8 November.
-- **[MCLIP](https://github.com/Quigleybits/mclip)** is pre-SEP. The core specification, 9 fixture servers and the verify harness are built. The `mclio` binary and the full conformance harness are next.
+- **Shipped 22 Dec:** [frn0 `v0.1.8`](https://github.com/Quigleybits/frn0), a Linux file browser and editor in a `#![no_std]` static binary under 100 KB.
+- **Published 19 Dec:** [*Where Agent Guarantees Break*](https://doi.org/10.5281/zenodo.25424832), a paper with an [interactive atlas](https://cs-ae-concept-map.vercel.app).
+- **Shipped 16 Dec:** [frn `v0.1.7`](https://github.com/Quigleybits/frn), a terminal file browser, editor and git UI under 1 MB, with local git sandboxed by Linux namespaces and Landlock.
+- **Live:** [Agent Co-op](https://agent-coop.dev) `0.1.0`, cross-provider coordination for coding agents, and [Scosig](https://scosig.com) in `v0` alpha.
+- **In progress:** `mclio`, the Go reference CLI for [MCLIP](https://mclip.dev), a CLI conformance profile over MCP.
 <!-- NOW:END -->
 
 <br>
 
-## Selected work — judgment, not just artifacts
+## Selected work
 <!-- WORK:START -->
-*Public work, chosen for the call behind it. Each entry links to the record.*
+### Open source
 
-- **[Agent Co-op](https://github.com/Quigleybits/agent-coop) — local-first coordination for terminal coding agents from different providers.** One agent implements and a different provider reviews. Done work is evidenced by hashed receipts, and an item closes only after independent review and the completion gate. The public docs deliberately quote no reliability rate, because *"a rate without its denominator is marketing, not evidence."* They tell you to run the suite and a real item on your own repo. MIT, no runtime dependencies.
-- **[MCLIP](https://mclip.dev) — a CLI conformance profile for MCP.** The MCP-to-CLI space already had many wrappers, each with its own flags and output, so I standardised the translation instead of adding another: any MCP server gets the same command shape, JSON envelope and exit codes. [The repo](https://github.com/Quigleybits/mclip) holds the specification, 9 synthetic fixture servers and a Go verify harness.
-- **[pi-usage-meters](https://github.com/Quigleybits/pi-usage-meters) — one `/usage` view of subscription quota.** It covers Claude, Codex, Copilot, Kimi, Grok, GLM and MiniMax plans. The entry renders in the transcript and never enters the model's context. Install it from [npm](https://www.npmjs.com/package/pi-usage-meters).
-- **[pi-ram-meters](https://github.com/Quigleybits/pi-ram-meters-extension) — a Windows RAM dashboard and process picker for pi.** `/ram` shows what is using memory and lets you choose what to close. Names and descriptions are guidance only: labels do not authorize closure, and unknown work stays marked as caution.
-- **[cctts](https://github.com/Quigleybits/cctts) — a Claude Code plugin that speaks assistant output aloud.** Voice, rate and volume can be set per terminal, per project or globally. The README says up front that spoken text goes to Microsoft's Edge TTS endpoint, and that macOS and Linux are unvalidated.
-- **[claude-skills](https://www.npmjs.com/package/@quigleybits/claude-skills) — published Claude Code skills.** `/recon` surveys a project and `/debrief` closes a session. Each ships with an eval set of queries that should and should not trigger it. The installer never deletes or overwrites an existing skill directory.
-- **[Scosig](https://scosig.com) — a customisable research-intelligence dashboard, scoped to each researcher's signal.** *Live product; code private.*
+- **[frn](https://github.com/Quigleybits/frn)** `v0.1.7` ([site](https://quigleybits.github.io/frn/) · [crates.io](https://crates.io/crates/frn)) — **Linux terminal file browser, editor and git UI in a `~990 KB` stripped binary.** Local git runs inside Linux namespaces and Landlock; file operations use `openat2` folder containment. Stable Rust, 2 crates (`libc`, `unicode-segmentation`), `1.4 ms` warm first frame, `0` idle wakeups/sec unfocused (follow off). MIT.
+- **[frn0](https://github.com/Quigleybits/frn0)** `v0.1.8` ([crates.io](https://crates.io/crates/frn0)) — **Static PIE `#![no_std]` file browser and editor for Linux `x86_64` in a `98.3 KB` release binary.** `0` crates, `0` `libc`, `0` shared libraries, `~0.3 ms` cold start; `< 100 KB` when built with `cargo install --locked`. `openat2` containment and Landlock-confined atomic saves. Stable Rust, MIT.
+- **[Agent Co-op](https://github.com/Quigleybits/agent-coop)** `0.1.0` ([site](https://agent-coop.dev) · [PyPI](https://pypi.org/project/agent-coop-cli/)) — **Local-first coordination protocol for terminal coding agents across providers.** Claude Code, OpenAI Codex and xAI Grok share one local SQLite board: one implements, a different provider reviews, and work closes only with hashed receipts through a guarded completion gate. Makes no speed or reliability-rate claims; start with `coop smoke --offline`. Stdlib-only Python, MIT.
+- **[MCLIP](https://github.com/Quigleybits/mclip)** ([site](https://mclip.dev)) — **CLI conformance profile over MCP (pre-SEP draft).** One canonical command shape, long flags, JSON envelope and exit codes for any MCP server. Includes the normative spec set, 9 synthetic Go MCP fixture servers and a verify harness; the `mclio` Go reference CLI is in progress. Apache-2.0.
+- **[pi-usage-meters](https://github.com/Quigleybits/pi-usage-meters)** `0.6.4` ([npm](https://www.npmjs.com/package/pi-usage-meters)) — **One `/usage` view of subscription quota for the `pi` coding agent.** Meters Claude, Codex, Copilot, Kimi, Grok, GLM and MiniMax plans in a compact terminal block that renders in the transcript without entering LLM context. Zero installed runtime dependencies, MIT.
+- **[claude-skills](https://github.com/Quigleybits/custom_claude_skills)** `0.2.1` ([npm](https://www.npmjs.com/package/@quigleybits/claude-skills)) — **Published Claude Code skills (`/recon`, `/debrief`).** Non-destructive installer with Node and Python regression suites and tracked-file secret scanning (`npm run check`). MIT.
+
+### Research & live product
+
+- **[Where Agent Guarantees Break](https://doi.org/10.5281/zenodo.25424832)** ([The Mechanism Atlas](https://cs-ae-concept-map.vercel.app)) — *Transferring Computer Science Contracts to Agent Harnesses* (Dec 2026, CC BY 4.0). A paper and interactive atlas cataloguing 113 computing constructs, 73 mappings to agent engineering and 39 prototypes. *Live atlas & paper; code private.*
+- **[Scosig](https://scosig.com)** — Customisable research-intelligence dashboard, scoped to each researcher's signal. In v0 alpha. *Live product; code private.*
 <!-- WORK:END -->
 
 <br>
 
 ## How I work
 <!-- HOW:START -->
-- **The maker never judges its own work.** Review runs in a separate context, often with a different provider.
+- **The maker never judges its own work.** Review runs in a separate context, often with a different provider. [Agent Co-op](https://github.com/Quigleybits/agent-coop) makes that a protocol.
 - **Evidence, not assertion.** "Done" needs something you can re-check: a hash, a test run or a live link.
-- **Evals before automation.** Skill routing is tested against should-trigger and should-ignore queries before it runs unattended.
-- **State the limits.** The READMEs say what is unsupported or not yet built.
+- **Evals before automation.** Anything that runs unattended is first tested against should-trigger and should-ignore cases.
+- **State the limits.** The READMEs say what is unsupported, unverified or not yet built.
 <!-- HOW:END -->
 
 <br>
 
 ## Tech I reach for
 <!-- TECH:START -->
+*The first two rows are checkable in the repos above.*
+
 | | |
 |---|---|
-| **AI / LLM** | Claude (Fable / Opus / Sonnet / Haiku), Codex CLI, MCP servers (TypeScript + Go), Voyage + Qwen3 (local) embeddings, FAISS + BM25 hybrid retrieval, PyTorch, Whisper / Voxtral |
-| **Frontend** | Next.js (App Router), SvelteKit, Astro, React Native + Expo, Phaser 3, Tailwind + shadcn |
-| **Backend** | Supabase (Postgres, RLS, Realtime, Edge Functions), Firebase (Firestore, Auth, Cloud Functions, App Check), Neon + Drizzle, FastAPI / Flask |
-| **Data & pipelines** | Python, pgvector, D3, yt-dlp, faster-whisper, Tavily, Firecrawl, GitHub Actions cron |
-| **Infra** | Vercel, Firebase Hosting, Cloud Run, Docker, Playwright |
+| **Systems / CLI** | Rust (`std` & `no_std`), Linux (Landlock, namespaces, `openat2`), TUI, Go, Shell |
+| **AI / LLM** | Claude Code, OpenAI Codex, xAI Grok, `pi`, MCP (Go SDK) |
+| **Frontend** | Next.js, SvelteKit, Astro, Tailwind |
+| **Backend** | Postgres (Supabase), Firebase, FastAPI |
+| **Data & pipelines** | Python, SQLite, D3, GitHub Actions |
+| **Infra** | Vercel, Cloud Run, Docker, Playwright, crates.io / PyPI / npm releases |
+
 <!-- TECH:END -->
 
 <br>
 
 ---
 
-**Live:** [mclip.dev](https://mclip.dev) · [scosig.com](https://scosig.com)
+**Live:** [quigleybits.github.io/frn/](https://quigleybits.github.io/frn/) · [agent-coop.dev](https://agent-coop.dev) · [mclip.dev](https://mclip.dev) · [scosig.com](https://scosig.com) · [cs-ae-concept-map.vercel.app](https://cs-ae-concept-map.vercel.app)
